@@ -1,0 +1,59 @@
+{% include 'header.html' %}
+
+<div id="home_banner">
+  <h1>Fauntastic {{ edition_number }} Photoshoot</h1>
+
+  <p>{{ _('Fauntastic ')}}{{ edition_number }}{{ _(' photoshoot slot booking.')}}</p>
+</div>
+
+<div id="content">
+  {% if error == 0 or error == 7 %}
+
+    <h2>{{ _('Your booking information') }}</h2>
+    <p>{{ _('The slot of ') }}<b>{{ time_slot }}</b>{{ _(' has been booked for ') }}<b>{{ nickname }} (#{{ badge_number }})</b>.</p>
+    <p>{{ _('A confirmation email was sent to ') }}{{ email }}{{ _('. If you did not receive the confirmation email, please contact ')}}<a target="_blank" rel="noopener noreferrer" href="https://t.me/Olson_T">@Olson_T</a>{{ _(' on Telegram.') }}</p>
+
+    <div class="content_info">
+      <h2>{{ _('Cancel your booking') }}</h2>
+      <p>{{ _('If you lost your cancelation code, please contact ') }}<a target="_blank" rel="noopener noreferrer" href="https://t.me/Olson_T">@Olson_T</a>{{ _(' on Telegram.') }}</p>
+      <p>{{ _('After clicking the Cancel button, no confirmation will be prompted and your booked slot will be removed and made available again for booking.') }}</p>
+      {% from "_formhelpers.html" import render_field %}
+      <form method=post action="">
+        {{ form.hidden_tag() }}
+        <div class="form-group {% if form.cancelCode.errors %}has-error{% endif %}">
+          <p>{{ form.cancelCode.label }}</p>
+          <p>{{ form.cancelCode(class="book-input") }}</p>
+          {% if form.cancelCode.errors %}
+            <ul class=errors>
+            {% for error in form.cancelCode.errors %}
+              <li>{{ error }}</li>
+            {% endfor %}
+            </ul>
+          {% endif %}
+        </div>
+
+        {{ form.submit(class='btn btn-warning') }}
+      </form>
+    </div>
+    {% if error == 7 %}
+      <h3>{{ _('Failed to cancel your booking, ensure that you correctly entered your cancelation code. If the problem persists, please contact  ') }}<a target="_blank" rel="noopener noreferrer" href="https://t.me/Olson_T">@Olson_T</a>{{ _(' on Telegram.') }}</h3>
+    {% endif %}
+
+  {% else %}
+    <h2>{{ _('Failed to find booking information') }}</h2>
+    {% if error == 5 %}
+      <p>{{ _('The badge number you provided has not booked any slot.') }}</p>
+    {% elif error == 6 %}
+      <p>{{ _('The badge number you provided does not correspond to the email you provided.') }}</p>
+    {% else %}
+      <p>{{ _('An internal error occured, please try again later or contact ') }}<a target="_blank" rel="noopener noreferrer" href="https://t.me/Olson_T">@Olson_T</a>{{ _(' on Telegram.') }}</p>
+    {% endif %}
+
+    <p>{{ _('If you think this error should not occur, please contact ') }}<a target="_blank" rel="noopener noreferrer" href="https://t.me/Olson_T">@Olson_T</a>{{ _(' on Telegram.') }}</p>
+  {% endif %}
+
+  <br /><br />
+
+  <a class="btn-disconnect" href="/forgetsession">{{ _('Check a different booking') }}s</a>
+</div>
+{% include 'footer.html' %}

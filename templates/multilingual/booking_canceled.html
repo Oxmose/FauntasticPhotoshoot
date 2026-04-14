@@ -1,0 +1,15 @@
+{% include 'header.html' %}
+
+<div id="home_banner">
+  <h1>Fauntastic {{ edition_number }} Photoshoot</h1>
+
+  <p>{{ _('Fauntastic ')}}{{ edition_number }}{{ _(' photoshoot slot booking.')}}</p>
+</div>
+
+<div id="content">
+    <h2>{{ _('Your booking was canceled') }}</h2>
+    <p>{{ _('The slot of ') }}{{ time_slot }}{{ _(' has been canceled for ') }}{{ nickname }}(#{{ badge_number }}).</p>
+    <p>{{ _('A confirmation email was sent to ') }}{{ email }}{{ _('. If you did not receive the confirmation email, please contact ')}}<a target="_blank" rel="noopener noreferrer" href="https://t.me/Olson_T">@Olson_T</a>{{ _(' on Telegram.') }}</p>
+</div>
+
+{% include 'footer.html' %}

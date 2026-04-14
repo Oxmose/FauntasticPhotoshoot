@@ -1,0 +1,29 @@
+<!DOCTYPE html>
+<html>
+<head>
+  <title>{{ title }}</title>
+  <link rel="shortcut icon" href="{{ url_for('static', filename='images/favicon.png') }}">
+  <link rel="stylesheet" href="{{ url_for('static', filename='css/init.css') }}">
+  <link rel="stylesheet" href="{{ url_for('static', filename='css/style.css') }}">
+  <link rel="stylesheet" href="{{ url_for('static', filename='css/style.css') }}">
+  <script src="{{ url_for('static', filename='js/main.js') }}"></script>
+</head>
+<body>
+<div id="header_large">
+  <div id="header">
+    <a href="/" id="header_title">
+      <img src="{{ url_for('static', filename='images/fauntastic-logo-300x215.png') }}" alt="Fauntastic" />
+      <span id="header_conv_name">Fauntastic {{ edition_number }}</span>
+      <span id="header_conv_info">Photoshoot</span>
+    </a>
+
+    <p id="header_menu">
+      <a href="/">{{ _('Home') }}</a>
+      <a href="/bookslot">{{ _('Book a photoshoot slot') }}</a>
+      <a href="/booking" class="last_menu">{{ _('Check / Cancel my booking') }}</a>
+    </p>
+
+
+    <p id="header_lang"><a href="/lang={{ _('fr') }}">{{ _('🇫🇷 Francais') }}</a></p>
+  </div>
+</div>

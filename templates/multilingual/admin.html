@@ -1,0 +1,90 @@
+{% include 'header.html' %}
+
+<div id="home_banner">
+  <h1>Fauntastic {{ edition_number }} Photoshoot</h1>
+
+  <p>{{ _('Fauntastic ')}}{{ edition_number }}{{ _(' photoshoot slot booking.')}}</p>
+</div>
+
+<div id="content">
+  <h2>{{ _('Administration') }}</h2>
+  {% if form == None %}
+    <table id="admin-table">
+      <tr>
+        <th>{{ _('Slot Time') }}</th>
+        <th>{{ _('Badge Number') }}</th>
+        <th>{{ _('Nickname') }}</th>
+        <th>{{ _('Email') }}</th>
+        <th>{{ _('Party Size') }}</th>
+        <th>{{ _('Cancelation Code') }}</th>
+        <th>{{ _('Status') }}</th>
+        <th>{{ _('Actions') }}</th>
+      </tr>
+      {% for slot in data_info %}
+      <tr>
+        <td>{{ slot.timeSlot }}</td>
+        <td>{{ slot.badgeNumber }}</td>
+        <td>{{ slot.nickname }}</td>
+        <td>{{ slot.email }}</td>
+        <td>{{ slot.partySize }}</td>
+        <td>{{ slot.cancelCode }}</td>
+        <td>
+          {% if slot.status == 1 %}
+            {{ _('Confirmed') }}
+          {% elif slot.status == 2 %}
+            {{ _('Present') }}
+          {% elif slot.status == 3 %}
+            {{ _('Abscent') }}
+          {% elif slot.status == 4 %}
+            {{ _('Replaced') }}
+          {% else %}
+            {{ _('Unknown') }}
+          {% endif %}
+        </td>
+        <td>
+          <a href="/zoublonixset/{{ slot.timeSlot }}/2" class="present_btn" slot_id="{{ slot.timeSlot }}">{{ _('Mark Present') }}</a>
+          <br />
+          <a href="/zoublonixset/{{ slot.timeSlot }}/3" class="abscent_btn" slot_id="{{ slot.timeSlot }}">{{ _('Mark Abscent') }}</a>
+          <br />
+          <a href="/zoublonixset/{{ slot.timeSlot }}/4" class="replaced_btn" slot_id="{{ slot.timeSlot }}">{{ _('Mark Replaced') }}</a>
+        </td>
+      </tr>
+      {% endfor %}
+    </table>
+    <br />
+    <a class="btn-disconnect" href="/disconnectadmin">{{ _('Disconnect') }}</a>
+  {% else %}
+    {% from "_formhelpers.html" import render_field %}
+    <form method=post action="">
+      {{ form.hidden_tag() }}
+      <div class="form-group {% if form.adminLogin.errors %}has-error{% endif %}">
+        <p>{{ form.adminLogin.label }}</p>
+        <p>{{ form.adminLogin(class="book-input") }}</p>
+        {% if form.adminLogin.errors %}
+          <ul class=errors>
+          {% for error in form.adminLogin.errors %}
+            <li>{{ error }}</li>
+          {% endfor %}
+          </ul>
+        {% endif %}
+      </div>
+
+      <div class="form-group {% if form.adminPass.errors %}has-error{% endif %}">
+        <p>{{ form.adminPass.label }}</p>
+        <p>{{ form.adminPass(class="book-input") }}</p>
+        {% if form.adminPass.errors %}
+          <ul class=errors>
+          {% for error in form.adminPass.errors %}
+            <li>{{ error }}</li>
+          {% endfor %}
+          </ul>
+        {% endif %}
+      </div>
+
+      <br />
+
+      {{ form.submit(class='btn btn-primary') }}
+    </form>
+  {% endif %}
+</div>
+{% include 'footer.html' %}

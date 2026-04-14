@@ -1,0 +1,55 @@
+{% include 'header.html' %}
+
+<div id="home_banner">
+  <h1>Fauntastic {{ edition_number }} Photoshoot</h1>
+
+  <p>{{ _('Fauntastic ')}}{{ edition_number }}{{ _(' photoshoot slot booking.')}}</p>
+  <div id="home_banner_cont">
+    <a href="/bookslot">
+      <span class="note_block" >
+        <span class="note_block_title">{{ _('Book a photoshoot slot') }}</span>
+        <br /><br />
+        <span class="note_block_desc">{{ _('Book a new photoshoot slot with you badge number.') }}</span>
+        <br /><br />
+        <span class="note_block_desc_small">{{slot_available}}/{{max_slots}}{{ _(' slots available.') }}</span>
+      </span>
+    </a>
+    <a href="/booking">
+      <span class="note_block" >
+        <span class="note_block_title">{{ _('Check / Cancel my booking') }}</span>
+        <br /><br />
+        <span class="note_block_desc">{{ _('Check the status of your booked slot or cancel your booking.') }}</span>
+      </span>
+    </a>
+  </div>
+</div>
+
+<div id="content">
+  <h2>{{ _('Information') }}</h2>
+  <p>
+  {{ _('The photoshoot will take place on ') }}{{ day }} ({{ date }}),{{ _(' in the ') }}{{ location }}.
+  </p>
+  <p>
+  This year's photoshoot edition will take place in two phases:
+  </p>
+  <ul>
+    <li>{{ '%02d' % slot_start_hour }}:{{ '%02d' % slot_start_minute }}{{ _(' to ') }}{{ '%02d' % slot_end_hour }}:{{ '%02d' % slot_end_minute }}: Booked slots (please book your slot using this website)</li>
+    <li>{{ '%02d' % walkin_start_hour }}:{{ '%02d' % walkin_start_minute }}{{ _(' to ') }}{{ '%02d' % walkin_end_hour }}:{{ '%02d' % walkin_end_minute }}: Walk-in Session (no booked slots but we will be here to take pictures).</li>
+  </ul>
+  <p>
+  {{ _('A ') }}{{ slot_duration }} {{ _('minutes slot during which we will take portrait and scenery pictures will be booked. We will provide decorations and props and let your imagination do the magic! Worry not, if you lack inspiration we will guide you to reveal your best self!
+  We will provide cooling means for fursuiters during the shooting session (fans and chairs).') }}
+  </p>
+  <p>
+  {{ _('You can join us with your party! You will share a time slot as a group. The span of time allocated to the slot will not be extended.') }}
+  </p>
+  <div class="content_info">
+    <h3>{{ _('Important information') }}</h3>
+    <ul>
+      <li>{{ _('Photoshoot location: ') }}{{ location }}</li>
+      <li>{{ _('Photoshoot time: ') }}{{ day }}, {{ date }}</li>
+      <li>{{ _('Contact ') }}<a target="_blank" rel="noopener noreferrer" href="https://t.me/Olson_T">@Olson_T</a>{{ _(' on Telegram') }}{{ _(' for any question or concern about the photoshoot.') }}</li>
+    </ul>
+  </div>
+</div>
+{% include 'footer.html' %}
