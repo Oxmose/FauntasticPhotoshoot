@@ -1,0 +1,17 @@
+{
+  "slotDuration": 7,
+  "slotStartTime": 600,
+  "slotEndTime": 780,
+  "walkinStartTime": 780,
+  "walkinEndTime": 840,
+  "date": 1775433600,
+  "dbName": "faunPhotoshoot.db",
+  "checkBadge": true,
+  "edition": 7,
+  "location": "Dealer's Den",
+  "adminLogin:": "-",
+  "adminPass:": "-",
+  "mailServer": "-",
+  "mailPort": 0,
+  "mailUsername": "-"
+}
