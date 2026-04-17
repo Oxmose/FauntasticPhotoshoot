@@ -12,13 +12,16 @@
   {% if error == 0 %}
 
     <h3>{{ _('Your slot has been booked!') }}</h3>
+
     <p>{{ _('The slot of ') }}{{ time_slot }}{{ _(' has been booked for ') }}{{ nickname }} (#{{ badge_number }}).</p>
     <p>{{ _('A confirmation email will be sent to ') }}{{ email }}.</p>
     <p>{{ _('Cancelation code: ') }}{{ cancel_code }}.</p>
     <p><b>{{ _('Keep your cancelation code, it will be needed if you decide to cancel your booking.') }}</b></p>
 
   {% else %}
+
     <h3>{{ _('Booking failed...') }}</h3>
+
     {% if error == 2 %}
       <p>{{ _('The badge number ') }}{{ badge_number }}{{ _(' already has a slot booked. You can only book one slot per person.') }}</p>
     {% elif error == 3 %}
@@ -26,7 +29,9 @@
     {% else %}
       <p>{{ _('An internal error occured, please try again later or contact ') }}<a target="_blank" rel="noopener noreferrer" href="https://t.me/Olson_T">@Olson_T</a>{{ _(' on Telegram.') }}</p>
     {% endif %}
+
     <p>{{ _('If you think this error should not occur, please contact ') }}<a target="_blank" rel="noopener noreferrer" href="https://t.me/Olson_T">@Olson_T</a>{{ _(' on Telegram.') }}</p>
+
   {% endif %}
 
 </div>

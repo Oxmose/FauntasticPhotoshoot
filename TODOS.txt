@@ -1,3 +1,4 @@
-email
-Clean
+Clean + Use defined colors
 Translation
+Check responsiveness
+TODOs

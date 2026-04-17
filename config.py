@@ -89,6 +89,12 @@ class Config(object):
     self.checkBadge      = False
     self.edition         = -1
     self.location        = ""
+    self.adminLogin      = ""
+    self.adminPass       = ""
+    self.mailServer      = ""
+    self.mailPort        = ""
+    self.mailUsername    = ""
+    self.mailPassword    = ""
 
   def ReadConfig(self, configFilePath : str) -> AppError:
     '''
@@ -130,6 +136,12 @@ class Config(object):
         self.checkBadge      = jsonConfig["checkBadge"]
         self.edition         = jsonConfig["edition"]
         self.location        = jsonConfig["location"]
+        self.adminLogin      = jsonConfig["adminLogin"]
+        self.adminPass       = jsonConfig["adminPass"]
+        self.mailServer      = jsonConfig["mailServer"]
+        self.mailPort        = jsonConfig["mailPort"]
+        self.mailUsername    = jsonConfig["mailUsername"]
+        self.mailPassword    = jsonConfig["mailPassword"]
 
         dateFromStamp = datetime.datetime.fromtimestamp(self.dateTimestamp)
         self.dateDay = dateFromStamp.weekday()

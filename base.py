@@ -16,6 +16,8 @@ from flask                       import redirect
 from flask                       import session
 from flask                       import url_for
 from flask                       import render_template
+from flask_mail                  import Mail
+from flask_mail                  import Message
 from flask_wtf.csrf              import CSRFProtect
 from hashlib                     import sha512
 ################################################################################
@@ -43,9 +45,6 @@ EN_DAYS = [
   "Sunday"
 ]
 
-ADMIN_LOGIN = "OlsonAdmin"
-ADMIN_PASS = "bc6c65f9e14ab3496dda39d4f65d232161f7839df80d8322bec3ff5338c98f76b6a64ef7ee96c3b75fae421387623c8e1cd0562be34a95fee43a41658ba6bc7b"
-
 #######################
 # Templates
 HOME_TEMPLATE               = "multilingual/home.html"
@@ -66,10 +65,13 @@ app.config['WTF_CSRF_TIME_LIMIT']            = 3600
 app.config['WTF_CSRF_SSL_STRICT']            = True
 app.config['SQLALCHEMY_DATABASE_URI']        = "sqlite:///site.db"
 app.config['SQLALCHEMY_TRACK_MODIFICATIONS'] = False
+app.config['MAIL_USE_TLS']                   = True
+app.config['MAIL_USE_SSL']                   = False
 
 csrf         = CSRFProtect(app)
 babel        = None
 dbManager    = None
+mail         = None
 config       = Config()
 error        = AppError.NO_ERROR
 multilingual = Blueprint('multilingual', __name__, template_folder='templates')
@@ -160,8 +162,22 @@ def bookslot():
       regError, cancelCode = RegisterSlot(badgeNumber, nickname, email, participantsCount, timeSlot, agreement)
 
       if regError == AppError.NO_ERROR:
-        # TODO: Send an email
-        pass
+        msg = Message(subject='Fauntastic ' + str(config.edition) + ' Photoshoot Confirmation',
+                      sender='alexy.torresa@gmail.com',
+                      recipients=[email])
+        msg.body = "==== Fauntastic 7 Photoshoot ====\n"
+        msg.body += "English will follow\n"
+        msg.body += "----\n\n"
+        msg.body += "Bonjour " + nickname + ", merci d'avoir réservé un crénau pour le photoshoot de Fauntastic " + str(config.edition) + "!\n"
+        msg.body += "Ton crénau à bien été reservé. Le crénau est à " + str(timeSlot) + ".\n"
+        msg.body += "Ton code d'annulation pour annuler ton crénau est le " + str(cancelCode) + ".\n"
+        msg.body += "A très bientot!\n"
+        msg.body += "----\n\n"
+        msg.body += "Hello " + nickname + ", thank you for booking a photoshoot slot at Fauntastic " + str(config.edition) + "!\n"
+        msg.body += "Your slot has been booked at " + str(timeSlot) + ".\n"
+        msg.body += "You cancelation code to cancel you booking is " + str(cancelCode) + ".\n"
+        msg.body += "See you soon!\n"
+        mail.send(msg)
 
       # Render the template
       template = render_template(BOOKSLOT_CONFIRM_TEMPLATE,
@@ -172,7 +188,7 @@ def bookslot():
                                  time_slot = timeSlot,
                                  badge_number = badgeNumber,
                                  nickname = nickname,
-                                 cancel_code = cancelCode,)
+                                 cancel_code = cancelCode)
     else:
       # Render the template
       template = render_template(BOOKSLOT_TEMPLATE,
@@ -290,7 +306,19 @@ def bookinginfo():
             session["badgenumber"] = ""
             session["email"] = ""
 
-            #TODO: Send confirmation of the cancelation by email
+            msg = Message(subject='Fauntastic ' + str(config.edition) + ' Photoshoot',
+                      sender='alexy.torresa@gmail.com',
+                      recipients=[email])
+            msg.body = "==== Fauntastic 7 Photoshoot ====\n"
+            msg.body += "English will follow\n"
+            msg.body += "----\n\n"
+            msg.body += "Bonjour " + nickname + ", ton crénau pour le photoshoot de Fauntastic " + str(config.edition) + " à bien été annulé.\n"
+            msg.body += "A très bientot!\n"
+            msg.body += "----\n\n"
+            msg.body += "Hello " + nickname + ", your booked slot for the photoshoot at Fauntastic " + str(config.edition) + " has correctly been canceled.\n"
+            msg.body += "See you soon!\n"
+            mail.send(msg)
+
             template = render_template(BOOKING_CANCELED_TEMPLATE,
                                        edition_number = config.edition,
                                        title = "Fauntastic " + str(config.edition) + " Photoshoot",
@@ -364,7 +392,7 @@ def adminpage():
         infoValid = False
 
     if infoValid:
-      if adminLogin == ADMIN_LOGIN and adminPass == ADMIN_PASS:
+      if adminLogin == config.adminLogin and adminPass == config.adminPass:
         # Save session
         session["adminlogin"] = adminLogin
         session["adminpass"] = adminPass
@@ -426,7 +454,7 @@ def zoublonixset(slotid = -1, action = 1):
   adminLogin = session.get("adminlogin", "")
   adminPass = session.get("adminpass", "")
 
-  if adminLogin == ADMIN_LOGIN and adminPass == ADMIN_PASS:
+  if adminLogin == config.adminLogin and adminPass == config.adminPass:
     dbManager.SetSlotStatus(slotid, action)
 
   return redirect(url_for('multilingual.adminpage'))
@@ -544,6 +572,13 @@ if __name__ == '__main__':
   # Init Babel
   Babel(app, locale_selector = getBabelLocale)
   app.register_blueprint(multilingual)
+
+  # Init the mail app
+  app.config['MAIL_SERVER']   = config.mailServer
+  app.config['MAIL_PORT']     = config.mailPort
+  app.config['MAIL_USERNAME'] = config.mailUsername
+  app.config['MAIL_PASSWORD'] = config.mailPassword
+  mail = Mail(app)
 
   # Run application
   app.run(debug=True)

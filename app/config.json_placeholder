@@ -13,5 +13,6 @@
   "adminPass:": "-",
   "mailServer": "-",
   "mailPort": 0,
-  "mailUsername": "-"
+  "mailUsername": "-",
+  "mailPassword": "-"
 }
